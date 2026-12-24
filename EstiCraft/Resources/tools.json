@@ -1,0 +1,60 @@
+{"version":1,"groups":[
+{"id":"effects","title":"Effects","tools":[
+ {"id":"textures","title":"Textures","icon":"square.3.layers.3d","controls":[{"id":"textures.amount","title":"Strength","def":0.7,"gate":true}],"options":[
+  {"id":"dust1","title":"Dust 1"},{"id":"dust2","title":"Dust 2","pro":true},{"id":"dust3","title":"Dust 3","pro":true},
+  {"id":"scratch1","title":"Scratch 1"},{"id":"scratch2","title":"Scratch 2","pro":true},{"id":"scratch3","title":"Scratch 3","pro":true},
+  {"id":"fold1","title":"Fold 1"},{"id":"fold2","title":"Fold 2","pro":true},{"id":"fold3","title":"Crumple","pro":true},
+  {"id":"ink1","title":"Worn ink 1"},{"id":"ink2","title":"Worn ink 2","pro":true},{"id":"ink3","title":"Worn ink 3","pro":true},
+  {"id":"plastic1","title":"Plastic 1"},{"id":"plastic2","title":"Plastic 2","pro":true},{"id":"plastic3","title":"Plastic 3","pro":true},
+  {"id":"leak1","title":"Leak 1"},{"id":"leak2","title":"Leak 2","pro":true},{"id":"leak3","title":"Leak 3","pro":true},
+  {"id":"snow1","title":"Snow 1"},{"id":"snow2","title":"Snow 2","pro":true},{"id":"snow3","title":"Snow 3","pro":true},{"id":"snow4","title":"Flurry","pro":true}]},
+ {"id":"refocus","title":"Refocus","icon":"camera.aperture","pro":true,"photoOnly":true,"needs":"subject","controls":[{"id":"refocus.blur","title":"Blur"},{"id":"refocus.point","title":"Focus point","def":0.9,"gate":true},{"id":"refocus.range","title":"Focus range","def":0.3,"gate":true}]},
+ {"id":"specks","title":"Remove dust","icon":"sparkle.magnifyingglass","pro":true,"controls":[{"id":"specks.threshold","title":"Strength"},{"id":"specks.radius","title":"Speck size","def":0.35,"gate":true}]},
+ {"id":"studio","title":"Studio light","icon":"lamp.desk","pro":true,"photoOnly":true,"needs":"subject","controls":[{"id":"studio.amount","title":"Intensity","def":0.7,"gate":true},{"id":"studio.direction","title":"Direction","min":-1,"gate":true},{"id":"studio.softness","title":"Softness","def":0.5,"gate":true},{"id":"studio.temperature","title":"Warmth","min":-1,"gate":true}],"options":[
+  {"id":"key","title":"Key"},{"id":"rim","title":"Rim"},{"id":"split","title":"Split"},{"id":"top","title":"Overhead"},{"id":"window","title":"Window"},{"id":"duo","title":"Two gels"}]},
+ {"id":"dehaze","title":"Dehaze","icon":"cloud.fog","controls":[{"id":"dehaze.amount","title":"Amount"}]},
+ {"id":"stars","title":"Stars","icon":"sparkles","pro":true,"controls":[{"id":"stars.amount","title":"Strength","def":0.6,"gate":true}],"options":[
+  {"id":"cross","title":"Cross"},{"id":"diagonal","title":"Diagonal"},{"id":"six","title":"Six point"},{"id":"eight","title":"Eight point"},{"id":"streak","title":"Streak"}]},
+ {"id":"grain","title":"Grain","icon":"aqi.medium","controls":[{"id":"grain.amount","title":"Intensity"},{"id":"grain.scale","title":"Size","def":0.35,"gate":true}]},
+ {"id":"halation","title":"Halation","icon":"sun.haze","controls":[{"id":"halation.amount","title":"Intensity"},{"id":"halation.range","title":"Range","def":0.4,"gate":true},{"id":"halation.blur","title":"Spread","def":0.3,"gate":true},{"id":"halation.hue","title":"Hue","min":-1,"gate":true},{"id":"halation.glow","title":"Glow","def":0.3,"gate":true}]},
+ {"id":"date","title":"Date","icon":"calendar","controls":[],"options":[
+  {"id":"lcd","title":"LCD"},{"id":"ember","title":"Ember"},{"id":"mono","title":"Plain"},{"id":"type","title":"Typed"},{"id":"script","title":"Handwritten"}]},
+ {"id":"borders","title":"Borders","icon":"square.inset.filled","controls":[{"id":"borders.size","title":"Size","def":0.5,"gate":true}],"options":[
+  {"id":"white","title":"White"},{"id":"black","title":"Black"},{"id":"instant","title":"Instant"},{"id":"cream","title":"Cream","pro":true},{"id":"rounded","title":"Rounded"},
+  {"id":"wide","title":"Instant wide","pro":true},{"id":"film","title":"Film strip","pro":true},{"id":"slide","title":"Slide mount","pro":true},{"id":"rebate","title":"Rebate","pro":true},
+  {"id":"keyline","title":"Keyline","pro":true},{"id":"gallery","title":"Gallery","pro":true},{"id":"deckle","title":"Deckle","pro":true},{"id":"square","title":"Square mat","pro":true},{"id":"tall","title":"Tall mat","pro":true},{"id":"sampled","title":"Photo colour","pro":true}]},
+ {"id":"vignette","title":"Vignette","icon":"smallcircle.filled.circle","controls":[{"id":"vignette.amount","title":"Amount","min":-1}]},
+ {"id":"glow","title":"Glow","icon":"sun.max","controls":[{"id":"glow.amount","title":"Amount"}]},
+ {"id":"rays","title":"Light rays","icon":"rays","pro":true,"controls":[{"id":"rays.amount","title":"Intensity"},{"id":"rays.angle","title":"Rotation","min":-1,"gate":true}]},
+ {"id":"prism","title":"Prism","icon":"triangle","pro":true,"controls":[{"id":"prism.amount","title":"Opacity"},{"id":"prism.angle","title":"Rotation","min":-1,"gate":true}]},
+ {"id":"vintage","title":"Vintage","icon":"clock.arrow.circlepath","pro":true,"controls":[{"id":"vintage.amount","title":"Amount"}]},
+ {"id":"mist","title":"Mist","icon":"humidity","pro":true,"controls":[{"id":"mist.amount","title":"Amount"}]},
+ {"id":"blur","title":"Blur","icon":"drop","controls":[{"id":"blur.amount","title":"Amount","def":0.4,"gate":true}],"options":[
+  {"id":"edges","title":"Edges"},{"id":"even","title":"Even","pro":true},{"id":"spin","title":"Spin","pro":true},{"id":"zoom","title":"Zoom","pro":true},{"id":"motion","title":"Motion","pro":true}]}]},
+{"id":"adjust","title":"Adjust","tools":[
+ {"id":"brightness","title":"Brightness","icon":"sun.min","controls":[{"id":"exposure","title":"Exposure","min":-1},{"id":"brightness","title":"Brightness","min":-1}]},
+ {"id":"brilliance","title":"Brilliance","icon":"circle.hexagongrid","pro":true,"controls":[{"id":"brilliance","title":"Brilliance","min":-1}]},
+ {"id":"contrast","title":"Contrast","icon":"circle.lefthalf.filled","controls":[{"id":"contrast","title":"Contrast","min":-1}]},
+ {"id":"highlights","title":"Highlights","icon":"circle.tophalf.filled","controls":[{"id":"highlights","title":"Highlights","min":-1}]},
+ {"id":"shadows","title":"Shadows","icon":"circle.bottomhalf.filled","controls":[{"id":"shadows","title":"Shadows","min":-1}]},
+ {"id":"black","title":"Black point","icon":"circle.fill","controls":[{"id":"black","title":"Black point","min":-1}]},
+ {"id":"fade","title":"Fade","icon":"circle.dotted","controls":[{"id":"fade","title":"Fade"}]},
+ {"id":"color","title":"Color","icon":"paintpalette","controls":[{"id":"vibrance","title":"Vibrance","min":-1},{"id":"saturation","title":"Saturation","min":-1}]},
+ {"id":"whiten","title":"Whiten","icon":"circle","controls":[{"id":"whiten","title":"Whiten"}]},
+ {"id":"temperature","title":"Temperature","icon":"thermometer.medium","controls":[{"id":"temperature","title":"Temperature","min":-1},{"id":"tint","title":"Tint","min":-1}]},
+ {"id":"sharpen","title":"Sharpen","icon":"triangle.lefthalf.filled","controls":[{"id":"sharpen","title":"Sharpen"}]},
+ {"id":"clarity","title":"Clarity","icon":"diamond.lefthalf.filled","controls":[{"id":"clarity","title":"Clarity","min":-1}]}]},
+{"id":"retouch","title":"Retouch","tools":[
+ {"id":"smooth","title":"Smooth","icon":"drop.halffull","needs":"face","photoOnly":true,"controls":[{"id":"smooth.amount","title":"Smooth"}]},
+ {"id":"matte","title":"Matte","icon":"circle.grid.cross","pro":true,"needs":"face","photoOnly":true,"controls":[{"id":"matte.amount","title":"Intensity"},{"id":"matte.detail","title":"Detail","def":0.7,"gate":true}]},
+ {"id":"tan","title":"Tan","icon":"sun.dust","needs":"face","photoOnly":true,"controls":[{"id":"tan.amount","title":"Depth","def":0.5,"gate":true}],"options":[
+  {"id":"tan1","title":"Honeycomb","color":"#F3D2AE"},{"id":"tan2","title":"Sand","color":"#E9BF96"},{"id":"tan3","title":"Clay","color":"#DDA57C"},{"id":"tan4","title":"Bronze","color":"#CC9068"},{"id":"tan5","title":"Rosewood","color":"#D69A88"}]},
+ {"id":"makeup","title":"Makeup","icon":"paintbrush.pointed","needs":"face","photoOnly":true,"controls":[{"id":"makeup.amount","title":"Strength","def":0.6,"gate":true}],"options":[
+  {"id":"bare","title":"Bare","color":"#C97B74"},{"id":"rosy","title":"Rosy","color":"#D3566C"},{"id":"peachy","title":"Peachy","color":"#E07A5F"},{"id":"classic","title":"Classic red","color":"#B3202C","pro":true},{"id":"plum","title":"Plum","color":"#7D2B4E","pro":true},{"id":"smoke","title":"Smoky","color":"#6B4A45","pro":true}]},
+ {"id":"eyes","title":"Eyes","icon":"eye","needs":"face","photoOnly":true,"mixed":true,"controls":[{"id":"eyes.size","title":"Size","min":-1},{"id":"eyes.detail","title":"Detail"},{"id":"eyes.distance","title":"Distance","min":-1},{"id":"eyes.tint","title":"Colour depth","def":0.7,"gate":true}],"options":[
+  {"id":"hazel","title":"Hazel","color":"#8E6B3A"},{"id":"honey","title":"Amber","color":"#B9802F"},{"id":"brown","title":"Brown","color":"#5B3A24"},{"id":"olive","title":"Olive","color":"#6F7440","pro":true},{"id":"green","title":"Green","color":"#4F8A5B","pro":true},{"id":"jade","title":"Jade","color":"#3E9C86","pro":true},{"id":"teal","title":"Teal","color":"#2F7F8F","pro":true},{"id":"blue","title":"Blue","color":"#4C7FB8","pro":true},{"id":"ice","title":"Ice","color":"#9CC3DD","pro":true},{"id":"grey","title":"Grey","color":"#8A929A","pro":true},{"id":"violet","title":"Violet","color":"#7A63A8","pro":true},{"id":"black","title":"Ink","color":"#2A2320","pro":true}]},
+ {"id":"nose","title":"Nose","icon":"nose","needs":"face","photoOnly":true,"controls":[{"id":"nose.size","title":"Size","min":-1},{"id":"nose.lift","title":"Lift","min":-1}]},
+ {"id":"lips","title":"Lips","icon":"mouth","needs":"face","photoOnly":true,"controls":[{"id":"lips.height","title":"Height","min":-1},{"id":"lips.width","title":"Width","min":-1}]},
+ {"id":"teeth","title":"Whiten","icon":"mouth.fill","needs":"face","photoOnly":true,"controls":[{"id":"teeth.amount","title":"Whiten"}]},
+ {"id":"face","title":"Face","icon":"face.dashed","needs":"face","photoOnly":true,"controls":[{"id":"face.chin","title":"Chin","min":-1},{"id":"face.cheeks","title":"Cheeks","min":-1},{"id":"face.angle","title":"Jaw angle","min":-1}]}]}
+]}

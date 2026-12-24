@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "title": "First roll",
+  "items": [
+    { "icon": "sun.horizon", "title": "Relight", "text": "Change the light after the photo was taken, from golden hour to a neon street." },
+    { "icon": "film.stack", "title": "Video", "text": "Cut clips together, stack them or run them as a photobooth strip." },
+    { "icon": "rectangle.split.3x1", "title": "Seamless carousels", "text": "Let one photo run across several slides without a gap." }
+  ]
+}

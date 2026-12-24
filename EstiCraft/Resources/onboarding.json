@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "goals": [
+    { "id": "daily", "title": "Everyday photos", "icon": "photo" },
+    { "id": "people", "title": "Portraits", "icon": "person.crop.square" },
+    { "id": "travel", "title": "Travel", "icon": "map" },
+    { "id": "stories", "title": "Stories and carousels", "icon": "rectangle.split.3x1" },
+    { "id": "video", "title": "Short videos", "icon": "film.stack" },
+    { "id": "work", "title": "My shop or project", "icon": "bag" }
+  ],
+  "rounds": [
+    [ { "art": "coast", "look": "salt", "taste": "minimal" }, { "art": "coast", "look": "saffron", "taste": "sunlit" }, { "art": "coast", "look": "cassette", "taste": "archivist" }, { "art": "coast", "look": "cobalt", "taste": "nightowl" } ],
+    [ { "art": "bloom", "look": "petal", "taste": "romantic" }, { "art": "bloom", "look": "charcoal", "taste": "street" }, { "art": "bloom", "look": "chalk", "taste": "minimal" }, { "art": "bloom", "look": "toast", "taste": "archivist" } ],
+    [ { "art": "city", "look": "neon", "taste": "nightowl" }, { "art": "city", "look": "matinee", "taste": "street" }, { "art": "city", "look": "lilac", "taste": "romantic" }, { "art": "city", "look": "ember", "taste": "sunlit" } ],
+    [ { "art": "dunes", "look": "terracotta", "taste": "sunlit" }, { "art": "dunes", "look": "tintype", "taste": "archivist" }, { "art": "dunes", "look": "velvet", "taste": "romantic" }, { "art": "dunes", "look": "graphite", "taste": "street" } ],
+    [ { "art": "still", "look": "linen", "taste": "minimal" }, { "art": "still", "look": "tungsten", "taste": "nightowl" }, { "art": "still", "look": "gauze", "taste": "romantic" }, { "art": "still", "look": "umber", "taste": "sunlit" } ]
+  ],
+  "tastes": [
+    { "id": "minimal", "title": "Less is plenty", "line": "You like air, pale walls and colours that keep their voices down." },
+    { "id": "sunlit", "title": "Last hour of sun", "line": "You go for warmth: long shadows, dusty yellows and skin that glows." },
+    { "id": "romantic", "title": "Soft around the edges", "line": "You choose blush, haze and highlights that never quite end." },
+    { "id": "archivist", "title": "Found in a drawer", "line": "You like photos that look as if they have already been kept for years." },
+    { "id": "street", "title": "Hard light, clear story", "line": "You want contrast, shape and one thing to look at." },
+    { "id": "nightowl", "title": "After ten", "line": "You prefer lamps to daylight and colours that only come out late." }
+  ]
+}
