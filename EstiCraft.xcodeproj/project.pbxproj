@@ -393,7 +393,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = EstiCraft;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo or record a clip to edit it here.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record sound with your clips.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save your finished edits to Photos.";
@@ -435,7 +437,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = EstiCraft;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo or record a clip to edit it here.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record sound with your clips.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save your finished edits to Photos.";
