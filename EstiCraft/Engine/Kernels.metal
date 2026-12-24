@@ -138,6 +138,28 @@ static inline float3 ecHue(float h) {
     return float4(ecDec(min(ecEnc(float3(s.rgb)) + float3(soft.rgb) * amount, 1.0)), s.a);
 }
 
+/// What halation spreads, by HSL lightness of encoded values. Red: bright areas, full a sixth of the scale
+/// above `start`, plus a stronger step for near-white, which can pass 1 and so reaches further once blurred.
+/// Green: that step alone, for the glow.
+[[stitchable]] float4 ecHalationLight(coreimage::sample_t s, float start, float whiteFrom, float whiteTo, float strength) {
+    float3 p = clamp(ecEnc(float3(s.rgb)), 0.0, 1.0);
+    float light = (max3(p.r, p.g, p.b) + min3(p.r, p.g, p.b)) * 0.5, white = smoothstep(whiteFrom, whiteTo, light);
+    return float4(clamp((light - start) * 5.85, 0.0, 1.0) + white * strength, white, 0.0, 1.0);
+}
+
+/// Screens the halo over the photo, then the glow. The halo is red where it is weak and orange where it is
+/// strong; `hue` holds the cosine and sine that turn its colour (the usual luminance-keeping hue rotation).
+/// The glow is neutral and fades, by the power `fade`, where everything around is bright.
+[[stitchable]] float4 ecHalation(coreimage::sample_t s, coreimage::sample_t halo, coreimage::sample_t light, float amount, float glow, float fade, float2 hue) {
+    float r = min(halo.r * amount, 1.0), g = clamp(halo.r - 0.5, 0.0, 0.5) * amount, c = hue.x, n = hue.y;
+    float3 tint = float3((0.213 + 0.787 * c - 0.213 * n) * r + (0.715 - 0.715 * c - 0.715 * n) * g,
+                         (0.213 - 0.213 * c + 0.143 * n) * r + (0.715 + 0.285 * c + 0.140 * n) * g,
+                         (0.213 - 0.213 * c - 0.787 * n) * r + (0.715 - 0.715 * c + 0.715 * n) * g);
+    float w = clamp(float(light.g), 0.0, 1.0), white = clamp(amount * glow * w * pow(1.0 - w, fade), 0.0, 1.0);
+    float3 q = ecScreen(ecScreen(clamp(ecEnc(float3(s.rgb)), 0.0, 1.0), clamp(tint, 0.0, 1.0)), float3(white));
+    return float4(ecDec(q), s.a);
+}
+
 /// Black diffusion: lifted blacks, softened contrast and a bloom that spills over edges.
 [[stitchable]] float4 ecMist(coreimage::sample_t s, coreimage::sample_t soft, float amount) {
     float3 p = ecEnc(float3(s.rgb)), b = ecEnc(float3(soft.rgb));

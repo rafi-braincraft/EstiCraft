@@ -144,11 +144,8 @@ nonisolated enum Renderer {
         let halation = amount("halation.amount", "halation")
         if halation > 0 {
             let own = r["halation.amount"] > 0
-            let range = own ? r["halation.range"] : 0.4, spread = own ? r["halation.blur"] : 0.25, glow = own ? r["halation.glow"] : 0.2
-            let bright = Kernel.highlights.apply(extent: e, arguments: [img, 0.94 - range * 0.5, 0.10])!
-            let hue = r["halation.hue"], tint = CIVector(x: 1, y: 0.26 + max(hue, 0) * 0.34, z: 0.07 + max(-hue, 0) * 0.55)
-            img = Kernel.addLight.apply(extent: e, arguments: [img, bright.soft(u * (3 + spread * 22)), tint, halation * 1.5])!
-            if glow > 0 { img = Kernel.addLight.apply(extent: e, arguments: [img, bright.soft(u * 45), CIVector(x: 1, y: 0.86, z: 0.70), glow * halation * 0.7])! }
+            img = Self.halation(img, halation, range: own ? r["halation.range"] : 0.1, spread: own ? r["halation.blur"] : 0.2,
+                                hue: r["halation.hue"], glow: own ? r["halation.glow"] : 0.2)
         }
         if r["glow.amount"] > 0 {
             let light = Kernel.encode.apply(extent: e, arguments: [img])!.soft(min(e.width, e.height) * 0.0465)
@@ -223,6 +220,21 @@ nonisolated enum Renderer {
         angles.reduce(CGRect.null) { box, a in
             box.union(r.applying(CGAffineTransform(translationX: -c.x, y: -c.y).concatenating(.init(rotationAngle: a)).concatenating(.init(scaleX: scale, y: scale)).concatenating(.init(translationX: c.x, y: c.y))))
         }
+    }
+
+    /// A red to orange ring around bright areas and a neutral glow around the brightest. Every number is
+    /// fitted to twenty finished examples (a portrait and a colour chart at Range and Spread 0, 10 and 100,
+    /// Hue 0, 50 and 100, Glow 0, 30 and 100). Range lowers what counts as bright; Spread widens the blur
+    /// and softens the step to near-white.
+    private static func halation(_ img: CIImage, _ t: Double, range: Double, spread: Double, hue: Double, glow: Double) -> CIImage {
+        let e = img.extent, short = min(e.width, e.height), angle = max(hue, 0) * 6
+        let light = Kernel.halationLight.apply(extent: e, arguments: [
+            img, 0.6175 - 0.385 * range, 0.920 - 0.769 * range - 0.179 * spread, 0.998 - 0.472 * range + 0.061 * spread, (4.46 - 0.90 * range) * t,
+        ])!
+        return Kernel.halation.apply(extent: e, arguments: [
+            img, light.soft(short * (0.0085 + 0.0217 * spread)), glow > 0 ? light.soft(short * (0.0152 + 0.0109 * glow)) : light,
+            t, glow > 0 ? (2.38 - 0.70 * range) * pow(glow, 0.367) : 0, 0.97 - 0.425 * range, CIVector(x: cos(angle), y: sin(angle)),
+        ])!
     }
 
     private static func stars(_ kind: String, _ t: Double, _ img: CIImage) -> CIImage {
@@ -306,7 +318,7 @@ nonisolated enum Kernel {
 
     static let tone = color("ecTone"), detail = color("ecDetail"), darkest = color("ecDarkest"), dehaze = color("ecDehaze")
     static let highlights = color("ecHighlights"), addLight = color("ecAddLight"), mist = color("ecMist")
-    static let encode = color("ecEncode"), glow = color("ecGlow")
+    static let encode = color("ecEncode"), glow = color("ecGlow"), halationLight = color("ecHalationLight"), halation = color("ecHalation")
     static let grain = color("ecGrain"), vignette = color("ecVignette"), vintage = color("ecVintage"), rays = color("ecRays")
     static let texture = color("ecTexture"), dust = color("ecDust"), skin = color("ecSkin"), paint = color("ecPaint")
     static let volume = color("ecVolume"), sideLight = color("ecSideLight"), sky = color("ecSky"), focus = color("ecFocus")

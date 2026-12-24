@@ -16,7 +16,7 @@
  {"id":"stars","title":"Stars","icon":"sparkles","pro":true,"controls":[{"id":"stars.amount","title":"Strength","def":0.6,"gate":true}],"options":[
   {"id":"cross","title":"Cross"},{"id":"diagonal","title":"Diagonal"},{"id":"six","title":"Six point"},{"id":"eight","title":"Eight point"},{"id":"streak","title":"Streak"}]},
  {"id":"grain","title":"Grain","icon":"aqi.medium","controls":[{"id":"grain.amount","title":"Intensity"},{"id":"grain.scale","title":"Size","def":0.35,"gate":true}]},
- {"id":"halation","title":"Halation","icon":"sun.haze","controls":[{"id":"halation.amount","title":"Intensity"},{"id":"halation.range","title":"Range","def":0.4,"gate":true},{"id":"halation.blur","title":"Spread","def":0.3,"gate":true},{"id":"halation.hue","title":"Hue","min":-1,"gate":true},{"id":"halation.glow","title":"Glow","def":0.3,"gate":true}]},
+ {"id":"halation","title":"Halation","icon":"sun.haze","controls":[{"id":"halation.amount","title":"Intensity"},{"id":"halation.range","title":"Range","def":0.1,"gate":true},{"id":"halation.blur","title":"Spread","def":0.1,"gate":true},{"id":"halation.hue","title":"Hue","gate":true},{"id":"halation.glow","title":"Glow","def":0.3,"gate":true}]},
  {"id":"date","title":"Date","icon":"calendar","controls":[],"options":[
   {"id":"lcd","title":"LCD"},{"id":"ember","title":"Ember"},{"id":"mono","title":"Plain"},{"id":"type","title":"Typed"},{"id":"script","title":"Handwritten"}]},
  {"id":"borders","title":"Borders","icon":"square.inset.filled","controls":[{"id":"borders.size","title":"Size","def":0.5,"gate":true}],"options":[

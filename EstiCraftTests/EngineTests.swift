@@ -71,20 +71,33 @@ struct EngineTests {
         }
     }
 
+    /// The colour chart the finished examples of glow and halation were made from: coloured squares on black.
+    static let chartSide = 554.0
+    static let chart: RenderSource = {
+        let cell = chartSide / 10
+        let colors: [Int: [Int]] = [-8: [243, 0, 168], -6: [187, 0, 255], -4: [71, 0, 250], -2: [1, 255, 7], 0: [254, 255, 65], 2: [255, 108, 0], 4: [247, 0, 11], 6: [243, 0, 168], 8: [187, 0, 255]]
+        return drawn(CGSize(width: chartSide, height: chartSide)) { c in
+            for row in 0..<10 { for column in 0..<10 {
+                fill(c, colors[column - row] ?? [0, 0, 0], CGRect(x: Double(column) * cell, y: Double(row) * cell, width: cell, height: cell))
+            } }
+        }
+    }()
+
+    static func drawn(_ size: CGSize, _ body: (UIGraphicsImageRendererContext) -> Void) -> RenderSource {
+        let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = true; format.preferredRange = .standard
+        return RenderSource(image: CIImage(cgImage: UIGraphicsImageRenderer(size: size, format: format).image(actions: body).cgImage!))
+    }
+
+    static func fill(_ c: UIGraphicsImageRendererContext, _ rgb: [Int], _ rect: CGRect) {
+        let v = rgb.map { CGFloat($0) / 255 }
+        UIColor(red: v[0], green: v[1], blue: v[2], alpha: 1).setFill()
+        c.fill(rect)
+    }
+
     /// Glow adds a wide blur of the photo to itself. The numbers were measured on a finished example of the
     /// wanted glow: a colour chart whose black squares show the added light and nothing else.
     @Test func glowMatchesTheExample() {
-        let side = 554.0, cell = side / 10
-        let colors: [Int: [Int]] = [-8: [243, 0, 168], -6: [187, 0, 255], -4: [71, 0, 250], -2: [1, 255, 7], 0: [254, 255, 65], 2: [255, 108, 0], 4: [247, 0, 11], 6: [243, 0, 168], 8: [187, 0, 255]]
-        let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = true; format.preferredRange = .standard
-        let chart = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image { c in
-            for row in 0..<10 { for column in 0..<10 {
-                let v = (colors[column - row] ?? [0, 0, 0]).map { CGFloat($0) / 255 }
-                UIColor(red: v[0], green: v[1], blue: v[2], alpha: 1).setFill()
-                c.fill(CGRect(x: Double(column) * cell, y: Double(row) * cell, width: cell, height: cell))
-            } }
-        }
-        let source = RenderSource(image: CIImage(cgImage: chart.cgImage!))
+        let side = Self.chartSide, cell = side / 10, source = Self.chart
         // Row, column, then the colour at 50 and at 100.
         let wanted: [(Int, Int, [Int], [Int])] = [
             (0, 1, [44, 35, 8], [87, 69, 15]), (0, 2, [255, 146, 3], [255, 184, 3]), (0, 9, [23, 0, 30], [45, 0, 61]),
@@ -97,6 +110,46 @@ struct EngineTests {
                 let i = (Int((Double(row) + 0.5) * cell) * Int(side) + Int((Double(column) + 0.5) * cell)) * 4
                 let got = (0..<3).map { Int(out[i + $0]) }, want = half ? at50 : at100
                 #expect(zip(got, want).allSatisfy { abs($0 - $1) <= 5 }, "glow \(amount), row \(row), column \(column): \(got) instead of \(want)")
+            }
+        }
+    }
+
+    /// Halation, against colours read from finished examples: squares of the chart, and even patches of a
+    /// photographed wall, drawn here as plain fields.
+    @Test func halationMatchesTheExamples() {
+        func recipe(_ v: [Double]) -> EditRecipe {
+            Self.recipe { r in for (id, x) in zip(["amount", "range", "blur", "hue", "glow"], v) { r["halation.\(id)"] = x } }
+        }
+        func color(_ out: [UInt8], _ width: Double, _ x: Double, _ y: Double) -> [Int] { (0..<3).map { Int(out[(Int(y) * Int(width) + Int(x)) * 4 + $0]) } }
+        func close(_ a: [Int], _ b: [Int], _ limit: Int) -> Bool { zip(a, b).allSatisfy { abs($0 - $1) <= limit } }
+
+        // Intensity, range, spread, hue, glow; then the colour that a plain field turns into.
+        let walls: [([Int], [([Double], [Int])])] = [
+            ([165, 171, 171], [([1, 0, 0.1, 0, 1], [189, 171, 171]), ([1, 0.1, 0.1, 0, 0], [207, 171, 171]), ([1, 0.1, 0.1, 0.5, 1], [166, 189, 183]), ([1, 0.1, 0.1, 1, 1], [208, 171, 179])]),
+            ([181, 183, 178], [([1, 0, 0.1, 0, 1], [222, 188, 178]), ([1, 0.1, 0.1, 0, 0], [238, 203, 179]), ([1, 0.1, 0.1, 0.5, 1], [183, 217, 228]), ([1, 1, 0.1, 0, 0], [254, 219, 178]), ([0.5, 0.1, 0.1, 0, 0.3], [210, 193, 178])]),
+            ([192, 193, 184], [([1, 0, 0.1, 0, 1], [238, 207, 185]), ([1, 0.1, 0, 0, 1], [251, 220, 183]), ([1, 0.1, 0.1, 1, 1], [255, 217, 194]), ([0.5, 0.1, 0.1, 0, 0.3], [228, 207, 184])]),
+        ]
+        for (wall, wanted) in walls {
+            let source = Self.drawn(CGSize(width: 64, height: 64)) { Self.fill($0, wall, CGRect(x: 0, y: 0, width: 64, height: 64)) }
+            for (v, want) in wanted {
+                let got = color(Self.pixels(Renderer.render(source, recipe(v))), 64, 32, 32)
+                #expect(close(got, want, 6), "halation \(v) on \(wall): \(got) instead of \(want)")
+            }
+        }
+
+        // Row, column and the colour in the middle of that square, for each setting, and how far off it may be.
+        // Everything at 100 is the loosest match: black squares there come out up to 36 darker than the example.
+        let cell = Self.chartSide / 10
+        let squares: [([Double], [(Int, Int, [Int])], Int)] = [
+            ([1, 0.1, 0.1, 0, 0], [(0, 1, [0, 0, 0]), (0, 2, [255, 109, 0]), (4, 4, [254, 255, 65]), (5, 3, [1, 255, 7])], 3),
+            ([1, 1, 0.1, 0, 0], [(0, 1, [0, 0, 0]), (0, 2, [255, 182, 0]), (0, 6, [255, 128, 169]), (0, 8, [254, 128, 254]), (5, 3, [255, 255, 7])], 5),
+            ([1, 1, 1, 1, 1], [(0, 1, [217, 83, 73]), (0, 2, [255, 214, 155]), (4, 5, [252, 117, 82]), (9, 0, [127, 28, 50])], 40),
+        ]
+        for (v, wanted, limit) in squares {
+            let out = Self.pixels(Renderer.render(Self.chart, recipe(v)))
+            for (row, column, want) in wanted {
+                let got = color(out, Self.chartSide, (Double(column) + 0.5) * cell, (Double(row) + 0.5) * cell)
+                #expect(close(got, want, limit), "halation \(v), row \(row), column \(column): \(got) instead of \(want)")
             }
         }
     }
