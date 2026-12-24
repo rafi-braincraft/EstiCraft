@@ -151,8 +151,8 @@ nonisolated enum Renderer {
             if glow > 0 { img = Kernel.addLight.apply(extent: e, arguments: [img, bright.soft(u * 45), CIVector(x: 1, y: 0.86, z: 0.70), glow * halation * 0.7])! }
         }
         if r["glow.amount"] > 0 {
-            let bright = Kernel.highlights.apply(extent: e, arguments: [img, 0.52, 0.30])!
-            img = Kernel.addLight.apply(extent: e, arguments: [img, bright.soft(u * 20), CIVector(x: 1, y: 0.97, z: 0.93), r["glow.amount"] * 0.75])!
+            let light = Kernel.encode.apply(extent: e, arguments: [img])!.soft(min(e.width, e.height) * 0.0465)
+            img = Kernel.glow.apply(extent: e, arguments: [img, light, r["glow.amount"]])!
         }
         if let kind = r.choices["stars"] { img = stars(kind, r["stars.amount"], img) }
         if r["rays.amount"] > 0 {
@@ -306,6 +306,7 @@ nonisolated enum Kernel {
 
     static let tone = color("ecTone"), detail = color("ecDetail"), darkest = color("ecDarkest"), dehaze = color("ecDehaze")
     static let highlights = color("ecHighlights"), addLight = color("ecAddLight"), mist = color("ecMist")
+    static let encode = color("ecEncode"), glow = color("ecGlow")
     static let grain = color("ecGrain"), vignette = color("ecVignette"), vintage = color("ecVintage"), rays = color("ecRays")
     static let texture = color("ecTexture"), dust = color("ecDust"), skin = color("ecSkin"), paint = color("ecPaint")
     static let volume = color("ecVolume"), sideLight = color("ecSideLight"), sky = color("ecSky"), focus = color("ecFocus")

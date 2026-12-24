@@ -71,6 +71,36 @@ struct EngineTests {
         }
     }
 
+    /// Glow adds a wide blur of the photo to itself. The numbers were measured on a finished example of the
+    /// wanted glow: a colour chart whose black squares show the added light and nothing else.
+    @Test func glowMatchesTheExample() {
+        let side = 554.0, cell = side / 10
+        let colors: [Int: [Int]] = [-8: [243, 0, 168], -6: [187, 0, 255], -4: [71, 0, 250], -2: [1, 255, 7], 0: [254, 255, 65], 2: [255, 108, 0], 4: [247, 0, 11], 6: [243, 0, 168], 8: [187, 0, 255]]
+        let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = true; format.preferredRange = .standard
+        let chart = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image { c in
+            for row in 0..<10 { for column in 0..<10 {
+                let v = (colors[column - row] ?? [0, 0, 0]).map { CGFloat($0) / 255 }
+                UIColor(red: v[0], green: v[1], blue: v[2], alpha: 1).setFill()
+                c.fill(CGRect(x: Double(column) * cell, y: Double(row) * cell, width: cell, height: cell))
+            } }
+        }
+        let source = RenderSource(image: CIImage(cgImage: chart.cgImage!))
+        // Row, column, then the colour at 50 and at 100.
+        let wanted: [(Int, Int, [Int], [Int])] = [
+            (0, 1, [44, 35, 8], [87, 69, 15]), (0, 2, [255, 146, 3], [255, 184, 3]), (0, 9, [23, 0, 30], [45, 0, 61]),
+            (1, 2, [52, 37, 8], [103, 73, 16]), (1, 7, [255, 1, 219], [255, 1, 255]), (5, 1, [94, 3, 255], [114, 6, 255]),
+            (5, 2, [8, 26, 27], [15, 52, 52]), (5, 4, [27, 51, 8], [53, 102, 15]), (5, 5, [255, 255, 85], [255, 255, 104]),
+        ]
+        for (amount, half) in [(0.5, true), (1.0, false)] {
+            let out = Self.pixels(Renderer.render(source, Self.recipe { $0["glow.amount"] = amount }))
+            for (row, column, at50, at100) in wanted {
+                let i = (Int((Double(row) + 0.5) * cell) * Int(side) + Int((Double(column) + 0.5) * cell)) * 4
+                let got = (0..<3).map { Int(out[i + $0]) }, want = half ? at50 : at100
+                #expect(zip(got, want).allSatisfy { abs($0 - $1) <= 5 }, "glow \(amount), row \(row), column \(column): \(got) instead of \(want)")
+            }
+        }
+    }
+
     /// The preview must match the saved file, or people would tune one thing and get another.
     @Test func previewMatchesFullSize() {
         let big = ContactSheets.source(.portrait, CGSize(width: 960, height: 1200))

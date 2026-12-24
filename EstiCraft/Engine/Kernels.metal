@@ -130,6 +130,14 @@ static inline float3 ecHue(float h) {
     return float4(float3(ecScreen(float3(s.rgb), float3(light.rgb) * tint * amount)), s.a);
 }
 
+[[stitchable]] float4 ecEncode(coreimage::sample_t s) { return float4(ecEnc(float3(s.rgb)), 1.0); }
+
+/// Adds a wide blur of the whole photo to itself, dark parts included. `soft` is blurred from encoded
+/// values: blurred as linear light, bright areas would spread much further than dark ones.
+[[stitchable]] float4 ecGlow(coreimage::sample_t s, coreimage::sample_t soft, float amount) {
+    return float4(ecDec(min(ecEnc(float3(s.rgb)) + float3(soft.rgb) * amount, 1.0)), s.a);
+}
+
 /// Black diffusion: lifted blacks, softened contrast and a bloom that spills over edges.
 [[stitchable]] float4 ecMist(coreimage::sample_t s, coreimage::sample_t soft, float amount) {
     float3 p = ecEnc(float3(s.rgb)), b = ecEnc(float3(soft.rgb));
